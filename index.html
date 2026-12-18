@@ -384,6 +384,7 @@ body.on-home .fab-channel{display:none}
   .tb-row{height:auto;flex-wrap:wrap;gap:0 16px;padding:8px 16px 0}
   .topbar .snav-tabs{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}
   .topbar .snav{padding:10px 10px 12px;font-size:14.5px}
+  .topbar .snav.active::after{bottom:3px}
   .topbar .global-search{margin-left:auto;width:170px}
   .topic-grid{grid-template-columns:repeat(3,1fr);row-gap:26px}
   .home-cards,.topic-main{grid-template-columns:1fr}
@@ -397,6 +398,7 @@ body.on-home .fab-channel{display:none}
   <div class="tb-row">
     <button type="button" class="tb-logo home-trigger" aria-label="고객센터 홈"><img class="tb-triup" src="images/logo-triup.png" alt="trIup"><span class="tb-div" aria-hidden="true"></span><img class="tb-e" src="images/logo-e.png" alt=""><img class="tb-word" src="images/logo-motion-word.png" alt="MOTION E"><span class="tb-tag">고객센터</span></button>
     <nav class="snav-tabs">
+      <button class="snav" data-view="home">홈</button>
       <button class="snav" data-view="notice">공지사항</button>
       <button class="snav" data-view="manual">사용자 매뉴얼</button>
       <button class="snav" data-view="faq">자주 묻는 질문</button>
@@ -2145,6 +2147,7 @@ B ↔ C 가족 연결</code></pre><p>위와 같이 연결되어 있어도</p><p>
   function resolveHash(){                               // 주소의 해시 → {screen,view,(id)} (없거나 못 찾으면 null)
     var h = location.hash.slice(1); if(!h) return null;
     var i = h.indexOf('/');
+    if(h === 'home') return { screen: 'view', view: 'home' };   // #home 도 홈
     if(i < 0){                                          // '#faq' 처럼 섹션만 있는 경우 → 그 탭 열기
       return sectionMd[h] ? { screen: 'view', view: h } : null;
     }
