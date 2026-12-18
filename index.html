@@ -270,7 +270,13 @@ body{background:#fff}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tb-row{max-width:1240px;margin:0 auto;padding:0 22px;height:56px;display:flex;align-items:center;gap:24px}
 .tb-logo{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:800;font-size:14.5px;letter-spacing:.04em;color:var(--ink)}
-.tb-logo img{width:22px;height:auto}
+.tb-logo img{display:block;width:auto}
+.tb-logo .tb-triup{height:23px}
+.tb-logo .tb-div{width:1px;height:16px;background:#d5d9de;margin:0 6px}
+.tb-logo .tb-e{height:24px}
+.tb-logo .tb-word{height:12.5px;margin-left:1px}
+.tb-logo .tb-tag{margin-left:6px;padding:3px 9px 3px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0;line-height:1.2;color:var(--brand);background:linear-gradient(135deg,#eef4fd,#f1efff)}
+@media (max-width:520px){.tb-logo .tb-triup,.tb-logo .tb-div{display:none}}
 .topbar .snav-tabs{flex:1;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
 .topbar .snav{padding:16px 14px;margin:0;font-size:15px;font-weight:600;color:#4e5968;white-space:nowrap}
 .topbar .snav:hover,.topbar .snav.active{color:var(--brand)}
@@ -382,7 +388,7 @@ body.on-home .fab-channel{display:none}
 <body>
 <header class="topbar">
   <div class="tb-row">
-    <button type="button" class="tb-logo home-trigger" aria-label="고객센터 홈"><img src="images/logo-e.png" alt="">MOTION E</button>
+    <button type="button" class="tb-logo home-trigger" aria-label="고객센터 홈"><img class="tb-triup" src="images/logo-triup.png" alt="trIup"><span class="tb-div" aria-hidden="true"></span><img class="tb-e" src="images/logo-e.png" alt=""><img class="tb-word" src="images/logo-motion-word.png" alt="MOTION E"><span class="tb-tag">고객센터</span></button>
     <nav class="snav-tabs">
       <button class="snav" data-view="notice">공지사항</button>
       <button class="snav" data-view="manual">사용자 매뉴얼</button>
@@ -1860,7 +1866,7 @@ B ↔ C 가족 연결</code></pre><p>위와 같이 연결되어 있어도</p><p>
 <footer class="site-foot">
   <div class="wrap">
     <a class="sf-brand" href="https://www.triupcorp.com/" target="_blank" rel="noopener" title="트라이업 홈페이지"><img src="images/logo-triup.png" alt="trIup"><span>모션E 고객센터</span></a>
-    <span>운영시간 10:00 ~ 18:00 · 운영팀 070-4040-9251</span>
+    <span>운영팀 070-4040-9251</span>
   </div>
 </footer>
 
