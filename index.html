@@ -395,9 +395,12 @@ body.on-home .fab-channel{display:none}
     </div>
   </div>
 </header>
-<!-- 띠 공지: 문구·연결할 공지 제목·내릴 시각(KST)만 고치면 된다. 내릴 시각이 지나면 저절로 숨는다. -->
-<div class="notice-bar" id="notice-bar" data-goto-notice="마약류통합관리시스템(NIMS) 정기 점검 안내" data-until="2026-12-19T09:00:00+09:00" hidden>
+<!-- 띠 공지: 문구·연결할 공지 제목·올릴 시각(data-from)·내릴 시각(data-until, KST)만 고치면 된다. 그 사이에 든 것 중 맨 위 하나만 보인다. -->
+<div class="notice-bar" data-goto-notice="마약류통합관리시스템(NIMS) 정기 점검 안내" data-until="2026-12-19T09:00:00+09:00" hidden>
   12월 18일(금) 22:00 ~ 19일(토) 09:00 NIMS 정기 점검으로 마약류 보고를 할 수 없어요.<button type="button">자세히 알아보기 ›</button>
+</div>
+<div class="notice-bar" data-goto-notice="‘모션 펜차트’ 앱 지원 종료 안내" data-from="2026-12-19T09:00:00+09:00" data-until="2027-01-01T00:00:00+09:00" hidden>
+  ‘모션 펜차트’ 앱 지원이 12월 31일(목)에 끝나요. 그 전에 ‘모션E PRO’ 앱으로 바꿔 주세요.<button type="button">자세히 알아보기 ›</button>
 </div>
 
 <!-- ===== 홈 ===== -->
@@ -2460,16 +2463,20 @@ B ↔ C 가족 연결</code></pre><p>위와 같이 연결되어 있어도</p><p>
   }
 
   // 띠 공지
-  var bar = document.getElementById('notice-bar');
-  if(bar){
+  // 올릴 시각~내릴 시각 사이인 것 중 맨 위 하나만 보인다
+  var barShown = false;
+  [].forEach.call(document.querySelectorAll('.notice-bar'), function(bar){
+    if(barShown) return;
+    var now = Date.now();
+    var from = Date.parse(bar.getAttribute('data-from') || '');
     var until = Date.parse(bar.getAttribute('data-until') || '');
     var want = bar.getAttribute('data-goto-notice') || '';
     var target = ntc.items.filter(function(x){ return itemTitle(x).indexOf(want) === 0; })[0];
-    if(target && !(until && Date.now() > until)){
-      bar.hidden = false;
+    if(target && !(from && now < from) && !(until && now >= until)){
+      bar.hidden = false; barShown = true;
       bar.querySelector('button').addEventListener('click', function(){ openDoc('notice', target.getAttribute('data-id')); });
     }
-  }
+  });
 
   // ---- lightbox ----
   var lb = document.getElementById('lightbox'), lbimg = document.getElementById('lbimg');
